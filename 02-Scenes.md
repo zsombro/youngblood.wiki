@@ -11,17 +11,18 @@ Creating scenes in `youngblood` is generally not very difficult. Let's see an ex
 ```typescript
 import { Game, Scene } from 'youngblood'
 
-var scene = new Scene({
+var scene = {
 	sceneId: 'main',
 	init: function () {},
 	alwaysInitialize: true
-})
+};
 
-var g = new Game(ctx) // this line assumes you have a CanvasContext2D called ctx
-g.addScene(scene)
+new Game() // this line assumes you have a CanvasContext2D called ctx
+ .addScene(scene)
+ .startRendering();
 
 ```
-Okay. The `Scene` constructor takes an object that contains 3 parameters:
+Okay. Scenes are objects described using 3 parameters:
 - `sceneId` is the unique identifier you will use when you want to switch to this scene
 - `init` takes a function that will setup your scene (this means registering systems and populating the scene with entities)
 - when `alwaysInitialize` is `true`, the scene will be re-initialized every time you switch to it. This makes sense for a New Game option, but `false` probably works better for a pause screen

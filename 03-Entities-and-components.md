@@ -22,7 +22,14 @@ The basic idea is that instead of uniting data and operations, we strictly separ
 
 Let's create a bunch of entities and components using `youngblood`!
 
-_// TODO :( (you can look at the examples in the repository tho'!)_
+```typescript
+import { Entity, Position, Velocity } from 'youngblood';
 
-It is crucial to understand that just like the entities that contain them, components contain absolutely no logic either! They only describe our game's objects and keep track of their state. At this point you may rightfully ask the question: if our objects cannot contain logic, how do we actually do anything? GREAT question! _(the next chapter is also // TODO :( )_
+const e = new Entity();
+e.addComponent(new Position(100, 100));
+e.addComponent(new Velocity(10, 10));
+```
+In this simple code example, we create a new Entity and add two components two it: `Position` and `Velocity`. These two components are generally intended for entities that are supposed to move and as such, this is probably the most common pattern you'll see while using `youngblood`.
+
+It is crucial to understand that just like the entities that contain them, components contain absolutely no logic either! They only describe our game's objects and keep track of their state. At this point you may rightfully ask the question: if our objects cannot contain logic, how do we actually do anything? GREAT question!
 

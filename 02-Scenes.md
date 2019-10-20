@@ -17,9 +17,9 @@ var scene = {
 	alwaysInitialize: true
 };
 
-new Game() // this line assumes you have a CanvasContext2D called ctx
+new Game()
  .addScene(scene)
- .startRendering();
+ .startRendering(); // calling this without an argument assumes you have a single <canvas> element in your document
 
 ```
 Okay. Scenes are objects described using 3 parameters:
